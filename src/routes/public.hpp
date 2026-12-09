@@ -19,6 +19,7 @@
 #include "../json.hpp"
 #include "../crypto.hpp"
 #include "auth.hpp"
+#include "../modules/individual/snils_tests.hpp"
 
 namespace Public {
     using namespace std;
@@ -125,6 +126,12 @@ namespace Public {
                 {"Config: MAX_HISTORY > 0",      MAX_HISTORY_LIMIT > 0},
             };
 
+            // Дополнительные 20 проверок индивидуального модуля СНИЛС.
+            // Они выполняются тем же административным маршрутом.
+            for (const auto& test : SnilsTests::run()) {
+                tests.push_back(test);
+            }
+
             int passed = 0;
             JArr cases;
             for (size_t i = 0; i < tests.size(); ++i) {
@@ -137,10 +144,11 @@ namespace Public {
             }
 
             JObj rep;
-            rep.str("status", passed == 20 ? "success" : "failed");
-            rep.int_("total_tests", 20);
+            const int total = static_cast<int>(tests.size());
+            rep.str("status", passed == total ? "success" : "failed");
+            rep.int_("total_tests", total);
             rep.int_("passed", passed);
-            rep.int_("failed", 20 - passed);
+            rep.int_("failed", total - passed);
             rep.raw("test_cases", cases.str());
             res.set_content(rep.str(), "application/json");
         });
