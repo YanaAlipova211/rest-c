@@ -38,12 +38,23 @@ namespace Individual {
                 return;
             }
 
+
             auto out = TaskVariant::calculate(in);
+
+            // Фиксируем дату и время запроса.
+            const string request_datetime = now_iso();
+
+            // Передаём дату и время в результат.
+            out.data_vremya_zaprosa = request_datetime;
+
+            // Формируем JSON-ответ.
             string result = TaskVariant::to_json(out);
+
+
 
             db_run("INSERT INTO works (user_id,datetime,input_json,result_json) "
                    "VALUES (?,?,?,?);",
-                   {to_string(uid), now_iso(), req.body, result});
+                   {to_string(uid), request_datetime, req.body, result});
             res.set_content(result, "application/json");
         });
 

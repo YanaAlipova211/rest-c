@@ -22,6 +22,7 @@ namespace TaskVariant {
         std::string kontrolnoe_chislo;
         std::string rezultat_proverki;
         std::string format_nomera;
+        std::string data_vremya_zaprosa;
     };
 
     namespace detail {
@@ -363,6 +364,7 @@ namespace TaskVariant {
         obj.str("контрольное_число", out.kontrolnoe_chislo);
         obj.str("результат_проверки", out.rezultat_proverki);
         obj.str("формат_номера", out.format_nomera);
+        obj.str("дата_и_время_запроса", out.data_vremya_zaprosa);
         return obj.str();
     }
 
