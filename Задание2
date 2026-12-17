@@ -1,0 +1,8 @@
+//Регистрация нового пользователя
+curl -X POST http://localhost:8080/api/v1.1/auth/register -H "Content-Type: application/json" -d "{\"username\":\"testuser\",\"password\":\"password123\"}"
+
+//Логин(получение токена)
+curl -X POST http://localhost:8080/api/v1.1/auth/login -H "Content-Type: application/json" -d "{\"username\":\"testuser\",\"password\":\"password123\"}"
+
+// Профиль
+curl -X GET http://localhost:8080/api/v1.1/auth/profile -H "Authorization: Bearer <ТОКЕН>"
